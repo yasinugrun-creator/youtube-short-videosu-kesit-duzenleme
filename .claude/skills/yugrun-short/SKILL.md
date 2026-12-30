@@ -26,3 +26,13 @@ Betiklerdeki zamanlar ve altyazılar ilk short'a (eşek) aittir, her video için
 - Güncelleme: @yugrun/videos sayfasını yt/videos.html olarak kaydet, mk.py kapakları indirir, 24 video seçip videos.json yaz,
   `IG=yugrunn python3 gen.py`, sonra `node shot.js r 0 1200 60 fr` ve ffmpeg.
 - intro_animasyonlu.html tam sürüm, intro_sade.html sakin sürüm (shot.js i.html dosyasını okur).
+
+## Uzun videolar (uzun/uzun.py)
+1-4 saatlik 2K oyun kayıtları kullanıcının bilgisayarında (Windows, RTX 4060 8 GB, 4 TB harici disk) işlenir; buluta yüklenmez.
+1. ffmpeg ve Python yoksa kur (`winget install Gyan.FFmpeg Python.Python.3.12`), sonra `pip install faster-whisper numpy`.
+2. En kısa videoyla başla: `python uzun/uzun.py analiz "VIDEO"`. Kesim ve komik an listesi masaüstüne yazılır.
+3. Listeleri kullanıcıya göster, onayını al. İlk videoda bir kareden kameranın yerini ölç, gerekirse `--kamera x,y,en,boy` ver.
+4. `python uzun/uzun.py yap "VIDEO" --intro-an 00:12:30` (introda kameranın gösterileceği 20 sn, sansürsüz küfür olmasın).
+5. Çıktıyı kontrol et: süre, ses eşzamanı, intro. Beğenirse diğer videolara geç.
+Orijinallere dokunma, silme. Komik an listesi ses yükselmesine göredir, kesin değildir. Bu araç bip koymaz.
+Daha az kesmek için `--bosluk 20`, daha çok kesmek için `--bosluk 8`.
