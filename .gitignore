@@ -1,0 +1,13 @@
+.env*
+*.mp4
+*.mov
+*.wav
+*.pth
+node_modules/
+v/
+venv/
+__pycache__/
+seg/
+fr/
+fr2/
+yt/
